@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Builds and tests A1843Helper from WSL with the Windows .NET Framework 4 compiler.
+# Builds and tests magic-numpad-keys from WSL with the Windows .NET Framework 4 compiler.
 # Usage: bash tools/winbuild.sh build|test|check
-#   build  compiles A1843Helper.exe and A1843HelperTests.exe
-#   test   compiles A1843HelperTests.exe and runs it
+#   build  compiles magic-numpad-keys.exe and magic-numpad-keys-tests.exe
+#   test   compiles magic-numpad-keys-tests.exe and runs it
 #   check  compiles both and runs the tests
 # Sources are copied to a fresh folder in the Windows TEMP and compiled there.
 # Only finished exes are copied back to build/. Nothing is installed or launched
@@ -19,7 +19,7 @@ esac
 
 source "$(dirname "${BASH_SOURCE[0]}")/win.sh"
 out=$root/build
-sources=(A1843Helper.cs A1843HelperTests.cs)
+sources=(MagicNumpadKeys.cs MagicNumpadKeysTests.cs)
 
 for f in "${sources[@]}"; do [[ -f $root/$f ]] || die "missing $f"; done
 
@@ -28,7 +28,7 @@ wintemp=$(cd "$cdrive" && run_ps '[IO.Path]::GetTempPath()' | tr -d '\r')
 tempdir=$(wslpath -u "$wintemp")
 [[ -d $tempdir ]] || die "Windows TEMP not reachable at $tempdir"
 
-work=$(mktemp -d "$tempdir/A1843Build.XXXXXXXX")
+work=$(mktemp -d "$tempdir/NumpadKeysBuild.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 for f in "${sources[@]}"; do cp -- "$root/$f" "$work/"; done
 
@@ -41,9 +41,9 @@ Set-Location -LiteralPath $work
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path -LiteralPath $csc)) { [Console]::WriteLine("csc.exe not found at $csc"); exit 1 }
 function Csc { & $csc /nologo /r:System.Windows.Forms.dll /r:System.Drawing.dll @args; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
-if ($app) { Csc /target:winexe /optimize+ /out:A1843Helper.exe A1843Helper.cs }
-if ($tests) { Csc /target:exe /define:A1843_TESTS /out:A1843HelperTests.exe A1843Helper.cs A1843HelperTests.cs }
-if ($run) { & .\A1843HelperTests.exe; exit $LASTEXITCODE }
+if ($app) { Csc /target:winexe /optimize+ /out:magic-numpad-keys.exe MagicNumpadKeys.cs }
+if ($tests) { Csc /target:exe /define:LOGIC_TESTS /out:magic-numpad-keys-tests.exe MagicNumpadKeys.cs MagicNumpadKeysTests.cs }
+if ($run) { & .\magic-numpad-keys-tests.exe; exit $LASTEXITCODE }
 exit 0
 PS
 )

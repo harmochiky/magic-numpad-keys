@@ -1,4 +1,4 @@
-# WSL dev loop for A1843Helper. Details in README.md.
+# WSL dev loop for magic-numpad-keys. Details in README.md.
 WINBUILD := bash tools/winbuild.sh
 LIVE := bash tools/live.sh
 
@@ -10,7 +10,7 @@ test:
 check:
 	@$(WINBUILD) check
 clean:
-	@for file in build/A1843Helper.exe build/A1843HelperTests.exe build/SHA256SUMS; do \
+	@for file in build/magic-numpad-keys.exe build/magic-numpad-keys-tests.exe build/SHA256SUMS; do \
 		if test -f "$$file"; then rm -- "$$file" || exit 1; fi; \
 	done
 	@if test -d build && test -z "$$(ls -A build)"; then rmdir build; fi

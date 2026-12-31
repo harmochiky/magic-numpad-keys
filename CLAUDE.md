@@ -1,8 +1,8 @@
-# A1843Helper development
+# magic-numpad-keys development
 
 Read `README.md` for the current hardware and build commands. Edit the WSL project here. The Windows installation at `%LOCALAPPDATA%\MagicKeyboardA1843` runs at sign-in. Normal development and testing never touch that installation.
 
-- Use `A1843Helper.cs` for changes. `MagicKeyHelper.cs` is a reference copy for an older model. Keep the compiler source list explicit.
+- Use `MagicNumpadKeys.cs` for changes. `MagicKeyHelper.cs` is a reference copy for an older model. Keep the compiler source list explicit.
 - Preserve the MIT license and upstream credit. Exclude proprietary drivers, machine shortcuts and generated output from Git.
 - The files under `setup/` capture the original Windows setup. The launchers use machine-specific paths and hashes. A rebuild needs no driver switch. Avoid touching the live helper, driver, service, registry or startup items unless the task calls for it.
 
@@ -16,11 +16,11 @@ Read `README.md` for the current hardware and build commands. Edit the WSL proje
 | `make install` | Runs `check`, then swaps the new exe into the real install and restarts it. Ask the user first. |
 | `make rollback` | Puts the newest backup back. Ask the user first. |
 
-`tools/winbuild.sh` does the building, `tools/live.sh` does status, install and rollback, and `tools/win.sh` holds what they share. To try `live.sh` changes safely, set `A1843_HOME` to a throwaway Windows folder that holds a dummy `A1843Helper.exe`. The real helper would exit at once there, because only one copy can run.
+`tools/winbuild.sh` does the building, `tools/live.sh` does status, install and rollback, and `tools/win.sh` holds what they share. To try `live.sh` changes safely, set `NUMPAD_KEYS_HOME` to a throwaway Windows folder that holds a dummy `magic-numpad-keys.exe`. The real helper would exit at once there, because only one copy can run.
 
 ## Module map
 
-`A1843Helper.cs`, top to bottom.
+`MagicNumpadKeys.cs`, top to bottom.
 
 | Part | Job |
 | --- | --- |
@@ -31,10 +31,10 @@ Read `README.md` for the current hardware and build commands. Edit the WSL proje
 | `Device` | Matches A1843 device paths (Bluetooth 004C:026C, USB 05AC:026C) and lists raw input devices. |
 | `BatteryReader`, `BatteryMonitor` | Parse and poll the HID battery report. |
 | `RawInputTracker` | Remembers which device sent the last key. |
-| `A1843App` | Tray icon and menu, the low-level keyboard hook, Function Lock and pause. |
-| `Program` | `Main` with the single-instance mutex. Left out of test builds by `#if !A1843_TESTS`. |
+| `TrayApp` | Tray icon and menu, the low-level keyboard hook, Function Lock and pause. |
+| `Program` | `Main` with the single-instance mutex. Left out of test builds by `#if !LOGIC_TESTS`. |
 
-`A1843HelperTests.cs` has one method per area: `DeviceIds`, `F13ToF15`, `Launches`, `TaskManager`, `FunctionLock`, `Releases` and `Battery`. `Expect` compares a `Decision` against a key string such as `2Cv 2C^` (vk 0x2C down, then up).
+`MagicNumpadKeysTests.cs` has one method per area: `DeviceIds`, `F13ToF15`, `Launches`, `TaskManager`, `FunctionLock`, `Releases` and `Battery`. `Expect` compares a `Decision` against a key string such as `2Cv 2C^` (vk 0x2C down, then up).
 
 ## Dev loop
 
@@ -61,4 +61,4 @@ The Framework compiler is C# 5. No string interpolation, `?.`, `nameof` or expre
 - Device attribution uses the most recent Raw Input source. Check the first shortcut after switching keyboards, including the other keyboard. Also check long presses, modifier release, pause, reconnect and exit.
 - When the user asks for a helper update, run `make install`, then `make status`, then have them do the key checks. If something is off, run `make rollback`. It stops the old copy without going through its tray menu, so tell the user to keep their hands off the keyboard for those few seconds.
 - The restore launcher in `setup/` is not a rollback. It switches back to the paid Magic Utilities driver.
-- After an update, `setup/Enable Apple Fn.cmd` refuses to run, because it checks for the original exe's hash. That is expected.
+- After an update, `setup/Enable Apple Fn.cmd` refuses to run, because it checks the installed exe against a pinned hash. To make it work again, put the new exe's hash in that file, both here and in the installed copy.

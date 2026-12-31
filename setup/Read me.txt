@@ -10,7 +10,7 @@ What changes
 The setup selects the Microsoft-signed Apple KeyMagic2 6.1.7600.0 driver
 for Bluetooth ID 004C:026C. It sets OSXFnBehavior to 0, stops the Magic
 Utilities service and sets it to Manual. The existing startup shortcut
-moves here. A1843Helper runs as your normal user and starts at sign-in.
+moves here. magic-numpad-keys runs as your normal user and starts at sign-in.
 The original driver package stays installed. No other device is selected.
 These commands are specific to this PC and its current Magic Utilities build.
 
@@ -44,7 +44,7 @@ USB is not configured by these commands.
 
 Files
 Apple driver from the Apple Boot Camp support package 002-34411.
-A1843Helper is adapted from https://github.com/drewfishdesu/MagicKeyHelper
+magic-numpad-keys is adapted from https://github.com/drewfishdesu/MagicKeyHelper
 under the MIT license. Its source and test program are included. It processes
 keyboard events locally and does not save or transmit what you type.
-A1843HelperTests.exe checks mapping logic without changing system settings.
+magic-numpad-keys-tests.exe checks mapping logic without changing system settings.

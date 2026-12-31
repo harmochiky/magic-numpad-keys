@@ -1,15 +1,15 @@
-// Mapping checks for A1843Helper. Pure logic only: no hooks, no input, no launches, no device access.
+// Mapping checks for magic-numpad-keys. Pure logic only: no hooks, no input, no launches, no device access.
 // Copyright (c) 2026 MagicKeyHelper Contributors. MIT License, see LICENSE.
 //
 // Build and run:
-//   csc.exe /nologo /target:exe /define:A1843_TESTS /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
-//     /out:A1843HelperTests.exe A1843Helper.cs A1843HelperTests.cs
-//   A1843HelperTests.exe      (exit code 0 = all checks passed)
-#if A1843_TESTS
+//   csc.exe /nologo /target:exe /define:LOGIC_TESTS /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
+//     /out:magic-numpad-keys-tests.exe MagicNumpadKeys.cs MagicNumpadKeysTests.cs
+//   magic-numpad-keys-tests.exe      (exit code 0 = all checks passed)
+#if LOGIC_TESTS
 using System;
 using System.Text;
 
-static class A1843HelperTests {
+static class MagicNumpadKeysTests {
     private static int checks, failures;
 
     private static void Check(bool ok, string name) {

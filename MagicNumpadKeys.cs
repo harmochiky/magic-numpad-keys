@@ -1,4 +1,4 @@
-// A1843Helper: small tray companion for Apple's Boot Camp KeyMagic2 driver and the
+// magic-numpad-keys: small tray companion for Apple's Boot Camp KeyMagic2 driver and the
 // Apple Magic Keyboard with Numeric Keypad (A1843).
 //   Bluetooth: VID&0001004C PID&026C    USB: VID_05AC PID_026C
 //
@@ -18,10 +18,10 @@
 //
 // Build (from a normal prompt, .NET Framework 4.x):
 //   %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize+ ^
-//     /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:A1843Helper.exe A1843Helper.cs
+//     /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:magic-numpad-keys.exe MagicNumpadKeys.cs
 // Mapping checks (console, no hooks installed):
-//   csc.exe /nologo /target:exe /define:A1843_TESTS /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
-//     /out:A1843HelperTests.exe A1843Helper.cs A1843HelperTests.cs
+//   csc.exe /nologo /target:exe /define:LOGIC_TESTS /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
+//     /out:magic-numpad-keys-tests.exe MagicNumpadKeys.cs MagicNumpadKeysTests.cs
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -130,7 +130,7 @@ static class Native {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Key mapping (pure logic, no Win32 calls, covered by A1843HelperTests.cs)
+// Key mapping (pure logic, no Win32 calls, covered by MagicNumpadKeysTests.cs)
 // ---------------------------------------------------------------------------------------------
 enum AppLaunch { None = 0, Explorer = 1, Calculator = 2, Notepad = 3 }
 
@@ -550,7 +550,7 @@ sealed class RawInputTracker : NativeWindow {
     public event Action ConnectionChanged;
 
     public RawInputTracker() {
-        CreateHandle(new CreateParams { Caption = "A1843HelperRawInput", Parent = Native.HWND_MESSAGE });
+        CreateHandle(new CreateParams { Caption = "MagicNumpadKeysRawInput", Parent = Native.HWND_MESSAGE });
         Refresh(true);
     }
 
@@ -603,7 +603,7 @@ sealed class RawInputTracker : NativeWindow {
 // ---------------------------------------------------------------------------------------------
 // Tray app
 // ---------------------------------------------------------------------------------------------
-sealed class A1843App : ApplicationContext {
+sealed class TrayApp : ApplicationContext {
     private const int LowBatteryAt = 20, LowBatteryResetAt = 25;
     private static readonly WaitCallback LaunchCallback = Launcher.Start;
 
@@ -622,7 +622,7 @@ sealed class A1843App : ApplicationContext {
     private int batteryPct = -1;
     private bool batteryCharging, lowNotified;
 
-    public A1843App() {
+    public TrayApp() {
         iconIdle = CreateIcon(Color.FromArgb(105, 105, 110), out hIdle);
         iconActive = CreateIcon(Color.FromArgb(45, 45, 50), out hActive);
         iconFnLock = CreateIcon(Color.FromArgb(0, 120, 212), out hFnLock);
@@ -642,7 +642,7 @@ sealed class A1843App : ApplicationContext {
         menu.Items.Add(new ToolStripMenuItem("F16 Explorer, F17 Calculator, F18 Notepad, F19 Task Manager") { Enabled = false });
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Exit", null, (s, e) => ExitApp());
-        tray = new NotifyIcon { Icon = iconIdle, Text = "A1843Helper", ContextMenuStrip = menu, Visible = true };
+        tray = new NotifyIcon { Icon = iconIdle, Text = "magic-numpad-keys", ContextMenuStrip = menu, Visible = true };
 
         hookProc = HookCallback;
         battery = new BatteryMonitor(OnBatteryRead);
@@ -740,7 +740,7 @@ sealed class A1843App : ApplicationContext {
         else { state = "active"; icon = iconActive; }
 
         string bat = batteryPct >= 0 ? batteryPct + "%" + (batteryCharging ? " charging" : "") : null;
-        string tip = "A1843Helper: " + state + (bat != null ? " | battery " + bat : "");
+        string tip = "magic-numpad-keys: " + state + (bat != null ? " | battery " + bat : "");
         if (tip.Length > 63) tip = tip.Substring(0, 63);
         try {
             tray.Text = tip;
@@ -785,15 +785,15 @@ sealed class A1843App : ApplicationContext {
     }
 }
 
-#if !A1843_TESTS
+#if !LOGIC_TESTS
 static class Program {
     [STAThread]
     static int Main() {
         bool createdNew;
-        using (new Mutex(true, "Local\\A1843Helper_SingleInstance", out createdNew)) {
+        using (new Mutex(true, "Local\\MagicNumpadKeys_SingleInstance", out createdNew)) {
             if (!createdNew) return 0;
             Application.EnableVisualStyles();
-            Application.Run(new A1843App());
+            Application.Run(new TrayApp());
         }
         return 0;
     }

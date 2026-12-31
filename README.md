@@ -1,6 +1,6 @@
 # magic-numpad-keys
 
-A small Windows tray helper for the Apple Magic Keyboard with Numeric Keypad (A1843). The app itself is called `A1843Helper`. It runs next to Apple's KeyMagic2 driver and adds the keys that driver leaves out. F13-F15 send Print Screen, Scroll Lock and Pause. F16-F19 open Explorer, Calculator, Notepad and Task Manager. Function Lock swaps F7-F12 with their media keys. The tray tooltip shows the keyboard battery.
+A small Windows tray helper for the Apple Magic Keyboard with Numeric Keypad (A1843). It runs next to Apple's KeyMagic2 driver and adds the keys that driver leaves out. F13-F15 send Print Screen, Scroll Lock and Pause. F16-F19 open Explorer, Calculator, Notepad and Task Manager. Function Lock swaps F7-F12 with their media keys. The tray tooltip shows the keyboard battery.
 
 This folder in WSL is the editable source. The working install lives in `%LOCALAPPDATA%\MagicKeyboardA1843` on Windows. A build never touches it. Only `make install` and `make rollback` do.
 
@@ -15,8 +15,8 @@ This folder in WSL is the editable source. The working install lives in `%LOCALA
 
 | Path | What it is |
 | --- | --- |
-| `A1843Helper.cs` | The helper. One file, built as a WinExe. |
-| `A1843HelperTests.cs` | Logic checks, built together with the helper as a console exe. |
+| `MagicNumpadKeys.cs` | The helper. One file, built as a WinExe. |
+| `MagicNumpadKeysTests.cs` | Logic checks, built together with the helper as a console exe. |
 | `MagicKeyHelper.cs` | The original upstream MagicKeyHelper for the A1644. Kept as reference. It is never built. |
 | `setup/` | Original enable and restore launchers and instructions for this PC. Kept for reference. |
 | `tools/` | The scripts behind `make`. `winbuild.sh` builds and tests, `live.sh` checks and updates the installed copy. |
@@ -30,7 +30,7 @@ You need WSL with Bash, GNU Make and Windows interop enabled, Windows PowerShell
 
 ```bash
 make test    # build the test exe and run it
-make build   # build A1843Helper.exe and A1843HelperTests.exe
+make build   # build magic-numpad-keys.exe and magic-numpad-keys-tests.exe
 make check   # build both and run the tests
 make clean   # remove generated build files
 ```
