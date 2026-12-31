@@ -1,0 +1,28 @@
+# Local tools and scratch space
+/local/
+/private/
+/drops/
+
+# Build output
+/build/
+*.exe
+*.dll
+*.pdb
+
+# Driver packages and binary drops
+*.sys
+*.cat
+*.inf
+*.cab
+*.msi
+*.pkg
+*.dmg
+*.zip
+*.7z
+*.lnk
+/Apple/
+/Original/
+
+# Personal Claude Code settings
+/.claude/settings.local.json
+/CLAUDE.local.md

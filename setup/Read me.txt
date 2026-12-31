@@ -1,0 +1,50 @@
+Magic Keyboard with Numeric Keypad (2017, A1843) on this Windows PC
+
+Connect the keyboard over Bluetooth. Save your work and have a mouse handy.
+Double-click "Enable Apple Fn.cmd" normally. Choose Yes in the Windows
+PowerShell administrator prompt. The keyboard may briefly disconnect.
+The setup window will say if Windows requests a restart. It never reboots
+the computer for you.
+
+What changes
+The setup selects the Microsoft-signed Apple KeyMagic2 6.1.7600.0 driver
+for Bluetooth ID 004C:026C. It sets OSXFnBehavior to 0, stops the Magic
+Utilities service and sets it to Manual. The existing startup shortcut
+moves here. A1843Helper runs as your normal user and starts at sign-in.
+The original driver package stays installed. No other device is selected.
+These commands are specific to this PC and its current Magic Utilities build.
+
+Test after the switch
+- Press Fn+F11, then Fn+F12. Volume should go down and up.
+- Try Fn+F8 with a music player, and F8 on its own as a regular function key.
+- Try Fn+Left and Fn+Right in a text editor for Home and End.
+- F13, F14 and F15 should send Print Screen, Scroll Lock and Pause.
+- F16 through F19 open Explorer, Calculator, Notepad and Task Manager.
+- Right-click the fn tray icon for Pause, Exit or Function Lock. Function
+  Lock swaps F7-F12 with the corresponding media keys until the next start.
+If volume controls work without Fn, power the keyboard off and on once.
+If you lose input, use the mouse and Windows on-screen keyboard.
+
+Restore
+Double-click "Restore Magic Utilities.cmd" normally, then approve the
+Windows prompt. This selects the original Magic Utilities keyboard driver,
+restores automatic service startup and returns your original login shortcut.
+The restore command needs the original Magic Utilities installation.
+It leaves the Apple driver staged and the setup folder intact.
+It does not extend the Magic Utilities trial.
+
+Limitations
+Physical Fn is handled by Apple's driver. It must be tested on the keyboard.
+This setup does not reproduce all Magic Utilities shortcuts, including
+Fn+Space for sleep and brightness, or all eject and function row behavior.
+Battery display depends on the reports available to Windows. It could not be
+verified with the original driver. Device selection uses the last raw input
+source, so the first shortcut after switching keyboards may be misidentified.
+USB is not configured by these commands.
+
+Files
+Apple driver from the Apple Boot Camp support package 002-34411.
+A1843Helper is adapted from https://github.com/drewfishdesu/MagicKeyHelper
+under the MIT license. Its source and test program are included. It processes
+keyboard events locally and does not save or transmit what you type.
+A1843HelperTests.exe checks mapping logic without changing system settings.

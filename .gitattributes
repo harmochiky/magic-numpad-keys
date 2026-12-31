@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Per-machine setup backups are stored byte for byte, mixed line endings included.
+setup/** -text
+*.cmd -text
+
+*.exe binary
+*.dll binary
+*.sys binary
+*.cat binary
