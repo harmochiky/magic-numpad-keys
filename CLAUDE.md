@@ -61,4 +61,4 @@ The Framework compiler is C# 5. No string interpolation, `?.`, `nameof` or expre
 - Device attribution uses the most recent Raw Input source. Check the first shortcut after switching keyboards, including the other keyboard. Also check long presses, modifier release, pause, reconnect and exit.
 - When the user asks for a helper update, run `make install`, then `make status`, then have them do the key checks. If something is off, run `make rollback`. It stops the old copy without going through its tray menu, so tell the user to keep their hands off the keyboard for those few seconds.
 - The restore launcher in `setup/` is not a rollback. It switches back to the paid Magic Utilities driver.
-- After an update, `setup/Enable Apple Fn.cmd` refuses to run, because it checks the installed exe against a pinned hash. To make it work again, put the new exe's hash in that file, both here and in the installed copy.
+- The enable launcher checks the installed exe against a hash it holds. `make install` and `make rollback` update that hash in the installed launcher, not in `setup/`. Don't copy the `setup/` one over it without fixing the hash.

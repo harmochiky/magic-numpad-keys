@@ -18,7 +18,7 @@ This folder in WSL is the editable source. The working install lives in `%LOCALA
 | `MagicNumpadKeys.cs` | The helper. One file, built as a WinExe. |
 | `MagicNumpadKeysTests.cs` | Logic checks, built together with the helper as a console exe. |
 | `MagicKeyHelper.cs` | The original upstream MagicKeyHelper for the A1644. Kept as reference. It is never built. |
-| `setup/` | Original enable and restore launchers and instructions for this PC. Kept for reference. |
+| `setup/` | Enable and restore launchers and instructions for this PC. Kept for reference. |
 | `tools/` | The scripts behind `make`. `winbuild.sh` builds and tests, `live.sh` checks and updates the installed copy. |
 | `CLAUDE.md` | Notes for working on this code with Claude Code. |
 | `local/` | Local tools such as 7-Zip and cpio. Ignored by Git. |
@@ -51,7 +51,7 @@ make rollback   # put the newest backup back
 
 `make install` needs a helper that is already set up in `%LOCALAPPDATA%\MagicKeyboardA1843`. Don't press keys on the keyboard while it runs. If the new build doesn't stay running, the old one goes back by itself. Backups are kept in the `backup` folder next to the installed exe. Afterwards, go through the key tests in `setup/Read me.txt`.
 
-A rebuilt exe has a new hash. The original enable launcher checks the installed executable and driver package against pinned hashes. Keep it separate from app updates. The restore launcher switches the driver back to Magic Utilities.
+The enable launcher only runs if the installed exe and driver match the hashes it holds. A rebuilt exe has a new hash, so `make install` and `make rollback` update it in the installed launcher. The copy in `setup/` is not updated. The restore launcher switches the driver back to Magic Utilities.
 
 ## Limitations
 

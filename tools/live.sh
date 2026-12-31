@@ -4,7 +4,8 @@
 #   status    read-only: running copy, installed build, driver, Fn setting, sign-in shortcut
 #   install   swaps in build/magic-numpad-keys.exe, keeping the old one in backup/
 #   rollback  puts the newest backup back
-# Only magic-numpad-keys.exe is ever replaced. The driver, service, registry and startup items are left alone.
+# Only magic-numpad-keys.exe is replaced, and its hash in the installed "Enable Apple Fn.cmd" is updated to match.
+# The driver, service, registry and startup items are left alone.
 # NUMPAD_KEYS_HOME (a Windows path) points at another folder, for trying this script out safely.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/win.sh"
@@ -43,6 +44,29 @@ function Start-Helper {
   Start-Sleep -Seconds 2
   (Running).Count -eq 1
 }
+# Stops the helper and moves another exe into its place. If that fails, starts whatever is there again
+# and removes the leftovers, so a failed install never becomes the newest backup.
+function Swap-Exe($from, $leftovers = @()) {
+  try { Stop-Helper; Move-Item -LiteralPath $from -Destination $exe -Force }
+  catch {
+    $why = $_.Exception.Message
+    if (Test-Path -LiteralPath $exe) { foreach ($f in $leftovers) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }
+    if ((Test-Path -LiteralPath $exe) -and (Start-Helper)) { Fail "could not replace the exe, the current one is running again. $why" }
+    Fail "could not replace the exe and the helper is NOT running. $why"
+  }
+}
+# The enable launcher only accepts the exe whose hash it holds, so keep the installed copy in step.
+function Update-Launcher {
+  $cmd = Join-Path $dir 'Enable Apple Fn.cmd'
+  if (-not (Test-Path -LiteralPath $cmd)) { return }
+  try {
+    $latin1 = [Text.Encoding]::GetEncoding(28591)
+    $pin = [regex]'(?<=Get-FileHash \$exe\)\.Hash -ne '')[0-9A-F]{64}(?='')'
+    $text = [IO.File]::ReadAllText($cmd, $latin1)
+    if ($pin.Matches($text).Count -ne 1) { throw 'hash not found in the file' }
+    [IO.File]::WriteAllText($cmd, $pin.Replace($text, (Hash $exe).ToUpper()), $latin1)
+  } catch { "WARNING: could not update the hash in $cmd. $($_.Exception.Message)" }
+}
 if (-not (Test-Path -LiteralPath $exe)) { Fail "no helper installed at $exe" }
 
 if ($mode -eq 'status') {
@@ -76,20 +100,17 @@ if ($mode -eq 'install') {
   [void](New-Item -ItemType Directory -Path $backups -Force)
   $old = Join-Path $backups ('magic-numpad-keys.' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '.exe')
   Copy-Item -LiteralPath $exe -Destination $old
-  Stop-Helper
-  Move-Item -LiteralPath $new -Destination $exe -Force
-  if (Start-Helper) { "installed and running, previous copy is $old"; exit 0 }
-  Stop-Helper
-  Move-Item -LiteralPath $old -Destination $exe -Force
+  Swap-Exe $new @($new, $old)
+  if (Start-Helper) { Update-Launcher; "installed and running, previous copy is $old"; exit 0 }
+  Swap-Exe $old
   if (Start-Helper) { Fail 'the new build did not stay running, the previous one is back and running' }
   Fail 'the new build did not stay running. The previous one is back in place but is NOT running'
 }
 
 $b = Newest
 if (-not $b) { Fail "no backup in $backups" }
-Stop-Helper
-Move-Item -LiteralPath $b.FullName -Destination $exe -Force
-if (Start-Helper) { "rolled back to $($b.Name) and running"; exit 0 }
+Swap-Exe $b.FullName
+if (Start-Helper) { Update-Launcher; "rolled back to $($b.Name) and running"; exit 0 }
 Fail "rolled back to $($b.Name) but it is NOT running"
 PS
 )

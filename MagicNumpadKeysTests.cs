@@ -137,6 +137,18 @@ static class MagicNumpadKeysTests {
         Expect(r.OnKey(Vk.MediaPlay, Down, Magic, NoMods, 100), false, "", AppLaunch.None, "Fn Lock off: Fn+F8 play passes");
         Expect(r.OnKey(Vk.MediaPlay, Up, Magic, NoMods, 150), false, "", AppLaunch.None, "release passes");
 
+        // Every pair, both ways, so a mixed-up row in the table cannot slip through
+        var all = new KeyRemapper { FnLock = true };
+        uint[] fKeys = { Vk.F7, Vk.F8, Vk.F9, Vk.F10, Vk.F11, Vk.F12 };
+        uint[] media = { Vk.MediaPrev, Vk.MediaPlay, Vk.MediaNext, Vk.VolMute, Vk.VolDown, Vk.VolUp };
+        for (int i = 0; i < fKeys.Length; i++) {
+            string f = fKeys[i].ToString("X2"), m = media[i].ToString("X2"), name = "F" + (7 + i);
+            Expect(all.OnKey(fKeys[i], Down, Magic, NoMods, 0), true, m + "v", AppLaunch.None, name + " -> its media key");
+            Expect(all.OnKey(fKeys[i], Up, Magic, NoMods, 50), true, m + "^", AppLaunch.None, name + " release -> media key up");
+            Expect(all.OnKey(media[i], Down, Magic, NoMods, 100), true, f + "v", AppLaunch.None, "Fn+" + name + " -> " + name);
+            Expect(all.OnKey(media[i], Up, Magic, NoMods, 150), true, f + "^", AppLaunch.None, "Fn+" + name + " release -> " + name + " up");
+        }
+
         r.FnLock = true;
         Expect(r.OnKey(Vk.F11, Down, Magic, NoMods, 1000), true, "AEv", AppLaunch.None, "Fn Lock on: F11 -> volume down");
         Expect(r.OnKey(Vk.F11, Down, Magic, NoMods, 1500), true, "AEv", AppLaunch.None, "holding F11 keeps lowering volume");

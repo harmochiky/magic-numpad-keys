@@ -435,7 +435,7 @@ static class Device {
 }
 
 // Battery input report 0x90: [0x90, flags, percent]. flags bit 0 = cable connected, bit 1 = charging.
-// This is the Magic Keyboard 2 family format MagicKeyHelper reads. It is assumed, not confirmed, for the A1843.
+// Same format MagicKeyHelper reads on the A1644. Confirmed on the A1843 over Bluetooth with the Apple driver.
 static class BatteryReader {
     public static bool TryParse(byte[] r, int len, out int pct, out bool plugged, out bool charging) {
         pct = -1; plugged = false; charging = false;
