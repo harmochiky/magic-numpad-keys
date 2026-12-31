@@ -44,7 +44,7 @@ USB is not configured by these commands.
 
 Files
 Apple driver from the Apple Boot Camp support package 002-34411.
-magic-numpad-keys is adapted from https://github.com/drewfishdesu/MagicKeyHelper
-under the MIT license. Its source and test program are included. It processes
-keyboard events locally and does not save or transmit what you type.
+magic-numpad-keys is under the MIT license, see LICENSE. Its source and test
+program are included. It processes keyboard events locally and does not save
+or transmit what you type.
 magic-numpad-keys-tests.exe checks mapping logic without changing system settings.

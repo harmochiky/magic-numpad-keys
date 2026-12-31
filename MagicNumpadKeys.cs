@@ -2,8 +2,7 @@
 // Apple Magic Keyboard with Numeric Keypad (A1843).
 //   Bluetooth: VID&0001004C PID&026C    USB: VID_05AC PID_026C
 //
-// Based on MagicKeyHelper (github.com/drewfishdesu/MagicKeyHelper).
-// Copyright (c) 2026 MagicKeyHelper Contributors. MIT License, see LICENSE.
+// MIT License, see LICENSE and THIRD-PARTY-NOTICES.txt.
 //
 // What it does, for the current user only (no admin, no config file, no network, no logging):
 //   F13 -> Print Screen, F14 -> Scroll Lock, F15 -> Pause/Break.
@@ -435,7 +434,7 @@ static class Device {
 }
 
 // Battery input report 0x90: [0x90, flags, percent]. flags bit 0 = cable connected, bit 1 = charging.
-// Same format MagicKeyHelper reads on the A1644. Confirmed on the A1843 over Bluetooth with the Apple driver.
+// Confirmed on the A1843 over Bluetooth with the Apple driver.
 static class BatteryReader {
     public static bool TryParse(byte[] r, int len, out int pct, out bool plugged, out bool charging) {
         pct = -1; plugged = false; charging = false;
@@ -523,7 +522,7 @@ sealed class BatteryMonitor : IDisposable {
                 path = null;
                 var names = new List<string>();
                 Device.Enumerate(Native.RIM_TYPEHID, null, names);
-                // MagicKeyHelper found the report on Col02, so try that collection first
+                // Col02 is the most likely place for the report, so try it first
                 names.Sort((a, b) => (Device.Has(b, "Col02") ? 1 : 0) - (Device.Has(a, "Col02") ? 1 : 0));
                 foreach (string n in names) {
                     if (BatteryReader.TryRead(n, out pct, out plugged, out charging)) { path = n; break; }

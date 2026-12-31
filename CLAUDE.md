@@ -2,8 +2,8 @@
 
 Read `README.md` for the current hardware and build commands. Edit the WSL project here. The Windows installation at `%LOCALAPPDATA%\MagicKeyboardA1843` runs at sign-in. Normal development and testing never touch that installation.
 
-- Use `MagicNumpadKeys.cs` for changes. `MagicKeyHelper.cs` is a reference copy for an older model. Keep the compiler source list explicit.
-- Preserve the MIT license and upstream credit. Exclude proprietary drivers, machine shortcuts and generated output from Git.
+- Use `MagicNumpadKeys.cs` for changes. Keep the compiler source list explicit.
+- Keep `THIRD-PARTY-NOTICES.txt`. The MIT license requires that notice for as long as any of that code is in here. Exclude proprietary drivers, machine shortcuts and generated output from Git.
 - The files under `setup/` capture the original Windows setup. The launchers use machine-specific paths and hashes. A rebuild needs no driver switch. Avoid touching the live helper, driver, service, registry or startup items unless the task calls for it.
 
 ## Commands

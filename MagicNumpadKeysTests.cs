@@ -1,5 +1,5 @@
 // Mapping checks for magic-numpad-keys. Pure logic only: no hooks, no input, no launches, no device access.
-// Copyright (c) 2026 MagicKeyHelper Contributors. MIT License, see LICENSE.
+// MIT License, see LICENSE and THIRD-PARTY-NOTICES.txt.
 //
 // Build and run:
 //   csc.exe /nologo /target:exe /define:LOGIC_TESTS /r:System.Windows.Forms.dll /r:System.Drawing.dll ^

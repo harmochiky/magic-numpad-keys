@@ -17,7 +17,6 @@ This folder in WSL is the editable source. The working install lives in `%LOCALA
 | --- | --- |
 | `MagicNumpadKeys.cs` | The helper. One file, built as a WinExe. |
 | `MagicNumpadKeysTests.cs` | Logic checks, built together with the helper as a console exe. |
-| `MagicKeyHelper.cs` | The original upstream MagicKeyHelper for the A1644. Kept as reference. It is never built. |
 | `setup/` | Enable and restore launchers and instructions for this PC. Kept for reference. |
 | `tools/` | The scripts behind `make`. `winbuild.sh` builds and tests, `live.sh` checks and updates the installed copy. |
 | `CLAUDE.md` | Notes for working on this code with Claude Code. |
@@ -63,4 +62,4 @@ The enable launcher only runs if the installed exe and driver match the hashes i
 
 ## License
 
-MIT, see `LICENSE`. Adapted from [MagicKeyHelper](https://github.com/drewfishdesu/MagicKeyHelper).
+MIT, see `LICENSE`. Notices for code from others are in `THIRD-PARTY-NOTICES.txt`.
