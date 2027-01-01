@@ -1,0 +1,4 @@
+# The linker comes from llvm-mingw, unpacked into local/ by tools/setup-toolchain.sh.
+[target.x86_64-pc-windows-gnullvm]
+linker = "local/llvm-mingw/bin/x86_64-w64-mingw32-clang"
+rustflags = ["-C", "target-feature=+crt-static"]

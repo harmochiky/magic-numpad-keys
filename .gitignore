@@ -26,3 +26,6 @@
 # Personal Claude Code settings
 /.claude/settings.local.json
 /CLAUDE.local.md
+
+# Rust build cache
+/target/

@@ -18,9 +18,8 @@ hash=
 if [[ -f $built ]]; then hash=$(sha256sum "$built" | cut -d' ' -f1); fi
 if [[ $mode == install ]]; then
   [[ -n $hash ]] || die "no build yet, run make check first"
-  for f in MagicNumpadKeys.cs MagicNumpadKeysTests.cs; do
-    [[ $built -nt $root/$f ]] || die "$f is newer than the build, run make check first"
-  done
+  newer=$(find "$root"/{src,assets,build.rs,Cargo.toml,Cargo.lock,.cargo} -type f -newer "$built" -print -quit)
+  [[ -z $newer ]] || die "${newer#"$root"/} is newer than the build, run make check first"
 fi
 
 vars=$(printf '$mode = %s; $built = %s; $builtHash = %s; $dir = %s\n' "$(psq "$mode")" \
@@ -47,7 +46,14 @@ function Start-Helper {
 # Stops the helper and moves another exe into its place. If that fails, starts whatever is there again
 # and removes the leftovers, so a failed install never becomes the newest backup.
 function Swap-Exe($from, $leftovers = @()) {
-  try { Stop-Helper; Move-Item -LiteralPath $from -Destination $exe -Force }
+  try {
+    Stop-Helper
+    # Windows or a virus scanner can keep the old exe open for a moment after the helper stops.
+    for ($try = 1; ; $try++) {
+      try { Move-Item -LiteralPath $from -Destination $exe -Force; break }
+      catch { if ($try -ge 20) { throw }; Start-Sleep -Milliseconds 250 }
+    }
+  }
   catch {
     $why = $_.Exception.Message
     if (Test-Path -LiteralPath $exe) { foreach ($f in $leftovers) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }

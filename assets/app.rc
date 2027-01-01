@@ -1,0 +1,29 @@
+#pragma code_page(65001)
+1 ICON "app.ico"
+11 ICON "tray-idle.ico"
+12 ICON "tray-active.ico"
+13 ICON "tray-fnlock.ico"
+14 ICON "tray-paused.ico"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Magic Keyboard"
+      VALUE "ProductName", "magic-numpad-keys"
+      VALUE "OriginalFilename", "magic-numpad-keys.exe"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductVersion", "1.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

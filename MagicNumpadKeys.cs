@@ -2,8 +2,6 @@
 // Apple Magic Keyboard with Numeric Keypad (A1843).
 //   Bluetooth: VID&0001004C PID&026C    USB: VID_05AC PID_026C
 //
-// MIT License, see LICENSE and THIRD-PARTY-NOTICES.txt.
-//
 // What it does, for the current user only (no admin, no config file, no network, no logging):
 //   F13 -> Print Screen, F14 -> Scroll Lock, F15 -> Pause/Break.
 //        Held modifiers still apply, so Alt+F13 is Alt+Print Screen.
